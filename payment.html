@@ -603,7 +603,9 @@
     
     // Update summary date when changed
     document.getElementById('date').addEventListener('change', function() {
-      const dateValue = this.value ? new Date(this.value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-';
+      // Parse YYYY-MM-DD as a local date (new Date('YYYY-MM-DD') is UTC and can show the previous day)
+      const [y, m, d] = this.value ? this.value.split('-').map(Number) : [];
+      const dateValue = this.value ? new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-';
       document.getElementById('summary-date').textContent = dateValue;
     });
     

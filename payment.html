@@ -427,10 +427,10 @@
           </div>
         </div>
         
-        <div class="package-card" data-package="quote" data-quote="true" style="border-color: #333;">
+        <a href="quote.html" class="package-card" style="border-color: #333; text-decoration: none; color: inherit; display: block;">
           <div class="most-popular" style="background: #333;">Other Services</div>
           <div class="package-name">Request a Quote</div>
-          <div class="package-price" style="font-size: 16pt;">Call or Text</div>
+          <div class="package-price" style="font-size: 16pt;">Get a Quote</div>
           <div class="package-desc">
             <ul>
               <li>12V battery replacement</li>
@@ -442,7 +442,7 @@
               <li>Other repair</li>
             </ul>
           </div>
-        </div>
+        </a>
       </div>
       
       <div class="service-details">
@@ -507,20 +507,6 @@
             <option value="Model X">Tesla Model X</option>
             <option value="Cybertruck">Tesla Cybertruck</option>
             <option value="Other">Other / Not sure</option>
-          </select>
-        </div>
-        
-        <div class="form-group" id="quote-service-group" style="display: none;">
-          <label class="form-label" for="quote-service">Which service do you need a quote for?</label>
-          <select class="form-input" name="quote_service" id="quote-service" disabled>
-            <option value="">Select a service</option>
-            <option value="12V battery replacement">12V battery replacement</option>
-            <option value="Brakes &amp; brake fluid">Brakes &amp; brake fluid</option>
-            <option value="Suspension &amp; control arms">Suspension &amp; control arms</option>
-            <option value="Door handles &amp; window regulators">Door handles &amp; window regulators</option>
-            <option value="Diagnostics &amp; error codes">Diagnostics &amp; error codes</option>
-            <option value="Maintenance">Maintenance</option>
-            <option value="Other repair">Other repair</option>
           </select>
         </div>
         
@@ -616,7 +602,7 @@
     });
     
     // Package selection
-    const packageCards = document.querySelectorAll('.package-card');
+    const packageCards = document.querySelectorAll('.package-card[data-price]');
     const totalAmountEl = document.getElementById('total-amount');
     const selectedPackageNameEl = document.getElementById('selected-package-name');
     const payButton = document.getElementById('pay-button');
@@ -627,34 +613,21 @@
     
     const packageNames = {
       'standard': 'Standard Clean',
-      'bogo': 'Buy One, Get One',
-      'quote': 'Request a Quote (other services)'
+      'bogo': 'Buy One, Get One'
     };
     
     let selectedPackage = 'standard';
     let selectedPrice = 350;
-    let isQuote = false;
-    
-    const totalLabelEl = document.getElementById('total-label');
-    const summaryTotalLabelEl = document.getElementById('summary-total-label');
-    const requestTypeEl = document.getElementById('formspree-request-type');
-    const quoteServiceGroup = document.getElementById('quote-service-group');
-    const quoteServiceSelect = document.getElementById('quote-service');
     
     function updateSelection(card) {
+      if (!card || !card.dataset.package || !card.dataset.price) return;
       packageCards.forEach(c => c.classList.remove('selected'));
       card.classList.add('selected');
       
       selectedPackage = card.dataset.package;
-      isQuote = card.dataset.quote === 'true';
+      selectedPrice = parseInt(card.dataset.price);
       const name = packageNames[selectedPackage];
-      let priceText;
-      if (isQuote) {
-        priceText = 'Quote on request';
-      } else {
-        selectedPrice = parseInt(card.dataset.price);
-        priceText = `$${selectedPrice}.00`;
-      }
+      const priceText = `$${selectedPrice}.00`;
       
       totalAmountEl.textContent = priceText;
       selectedPackageNameEl.textContent = name;
@@ -662,14 +635,7 @@
       summaryTotal.textContent = priceText;
       formspreePackage.value = name;
       formspreeAmount.value = priceText;
-      payButton.textContent = isQuote ? 'Request a Quote' : 'Request Booking';
-      totalLabelEl.textContent = isQuote ? 'Price' : 'Service Price';
-      summaryTotalLabelEl.textContent = 'Price:';
-      requestTypeEl.value = isQuote ? 'Quote request' : 'Booking request';
-      
-      // Quote service picker only applies to quote requests
-      quoteServiceGroup.style.display = isQuote ? 'block' : 'none';
-      quoteServiceSelect.disabled = !isQuote;
+      payButton.textContent = 'Request Booking';
     }
     
     packageCards.forEach(card => {
@@ -677,7 +643,7 @@
     });
     
     // Make sure the visible totals match the default selected card on load
-    const defaultCard = document.querySelector('.package-card.selected') || packageCards[0];
+    const defaultCard = document.querySelector('.package-card.selected') || document.querySelector('.package-card[data-price]');
     if (defaultCard) {
       updateSelection(defaultCard);
     }
@@ -758,7 +724,7 @@
         errorMessage.textContent = error.message || 'Something went wrong. Please try again, or call or text (385) 325-1912.';
         errorMessage.style.display = 'block';
         payButton.disabled = false;
-        payButton.textContent = isQuote ? 'Request a Quote' : 'Request Booking';
+        payButton.textContent = 'Request Booking';
       }
     });
   </script>

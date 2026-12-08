@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote | Tesla Cool Pro</title>
+  <meta name="title" content="Request a Quote | Tesla Cool Pro">
+  <meta name="description" content="Get a quote for full-service mobile Tesla repair & maintenance across Utah County & Salt Lake County. All models. Call or text (385) 325-1912.">
+  <link rel="canonical" href="https://teslacoolpro.com/quote.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teslacoolpro.com/quote.html">
+  <meta property="og:title" content="Request a Quote | Tesla Cool Pro">
+  <meta property="og:description" content="Get a quote for full-service mobile Tesla repair & maintenance across Utah County & Salt Lake County. All models. Call or text (385) 325-1912.">
+  <meta property="og:image" content="https://teslacoolpro.com/logo-og.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Tesla Cool Pro">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://teslacoolpro.com/quote.html">
+  <meta property="twitter:title" content="Request a Quote | Tesla Cool Pro">
+  <meta property="twitter:description" content="Get a quote for full-service mobile Tesla repair & maintenance across Utah County & Salt Lake County. All models. Call or text (385) 325-1912.">
+  <meta property="twitter:image" content="https://teslacoolpro.com/logo-og.jpg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Gotham', 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .page {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+      border-top: 4px solid #E82127;
+    }
+    .header {
+      padding: 24px 24px 18px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .brand-name {
+      display: inline-block;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #E82127;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 6px;
+    }
+    .header-tagline {
+      font-size: 14px;
+      color: #666;
+      letter-spacing: 0.5px;
+    }
+    .banner {
+      background: #f4f4f4;
+      color: #333;
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .banner a { color: #c41c21; }
+    .intro {
+      padding: 28px 24px 0;
+      text-align: center;
+    }
+    .intro h1 {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .intro p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .intro a { color: #c41c21; }
+    form, .success-message {
+      padding: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      body { padding: 24px; }
+      .header { padding: 30px 40px 22px; }
+      .intro { padding: 36px 40px 0; }
+      .intro h1 { font-size: 32px; }
+      form, .success-message { padding: 32px 40px 40px; }
+      .form-row.two { grid-template-columns: 1fr 1fr; }
+    }
+    .form-group { margin-bottom: 18px; min-width: 0; }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .optional {
+      font-weight: 400;
+      color: #777;
+      font-size: 13px;
+    }
+    .hint {
+      font-size: 13px;
+      color: #666;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .hint a { color: #c41c21; }
+    .form-input, textarea.form-input {
+      width: 100%;
+      max-width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fff;
+      color: #333;
+    }
+    .form-input:focus, textarea.form-input:focus {
+      outline: none;
+      border-color: #E82127;
+    }
+    textarea.form-input {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 15px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .choice:has(input:checked) {
+      border-color: #E82127;
+      background: #fff5f5;
+    }
+    .choice input {
+      accent-color: #E82127;
+    }
+    .file-box {
+      border: 2px dashed #d0d0d0;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fafafa;
+    }
+    .file-box input[type="file"] {
+      width: 100%;
+      font-size: 15px;
+    }
+    .file-list {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #555;
+    }
+    .file-list li { margin: 2px 0 2px 18px; }
+    .file-error { color: #E82127; font-size: 13px; margin-top: 6px; display: none; }
+    .bot-trap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .submit-btn {
+      width: 100%;
+      background: #E82127;
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { background: #c41c21; }
+    .submit-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .form-error {
+      display: none;
+      color: #E82127;
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 48px 32px;
+    }
+    .success-title {
+      font-size: 24px;
+      font-weight: 500;
+      color: #155724;
+      margin-bottom: 12px;
+    }
+    .success-text {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .success-text a { color: #c41c21; }
+    .contact-info {
+      text-align: center;
+      padding: 18px 24px 24px;
+      background: #f8f9fa;
+      border-top: 1px solid #eee;
+    }
+    .contact-phone {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 500;
+      color: #E82127;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    .cooling-note {
+      display: none;
+      background: #f8f9fa;
+      border-left: 4px solid #E82127;
+      padding: 12px 14px;
+      margin: -6px 0 18px;
+      font-size: 14px;
+      color: #333;
+    }
+    .cooling-note a { color: #c41c21; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <a class="brand-name" href="/">Tesla Cool Pro</a>
+      <div class="header-tagline">Full-Service Mobile Tesla Repair &amp; Maintenance</div>
+    </div>
+    <div class="banner">
+      All Tesla models, across Utah County &amp; Salt Lake County. Call or text <a href="tel:3853251912">(385) 325-1912</a>
+    </div>
+    <div class="intro">
+      <h1>Request a Quote</h1>
+      <p>Tell us about the job and we'll get back to you. Or call or text <a href="tel:3853251912">(385) 325-1912</a>.</p>
+    </div>
+
+    <form id="quote-form" action="https://formspree.io/f/mzdwnrwk" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="request_type" value="Quote request">
+      <input type="hidden" name="_subject" id="email-subject" value="New quote request">
+      <label class="bot-trap">Leave this blank
+        <input type="text" name="_gotcha" class="bot-trap" tabindex="-1" autocomplete="off">
+      </label>
+
+      <div class="form-row two">
+        <div class="form-group">
+          <label class="form-label" for="service">Service</label>
+          <select class="form-input" name="service" id="service" required>
+            <option value="">Select a service</option>
+            <option value="Cooling &amp; AC" data-slug="cooling">Cooling &amp; AC</option>
+            <option value="12V Battery" data-slug="12v-battery">12V Battery</option>
+            <option value="Brakes &amp; Brake Fluid" data-slug="brakes">Brakes &amp; Brake Fluid</option>
+            <option value="Suspension &amp; Control Arms" data-slug="suspension">Suspension &amp; Control Arms</option>
+            <option value="Door Handles &amp; Window Regulators" data-slug="door-handles">Door Handles &amp; Window Regulators</option>
+            <option value="Maintenance" data-slug="maintenance">Maintenance</option>
+            <option value="Diagnostics &amp; Error Codes" data-slug="diagnostics">Diagnostics &amp; Error Codes</option>
+            <option value="Other repair" data-slug="other">Other repair</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="model">Tesla model</label>
+          <select class="form-input" name="model" id="model" required>
+            <option value="">Select a model</option>
+            <option value="Model 3">Model 3</option>
+            <option value="Model Y">Model Y</option>
+            <option value="Model S">Model S</option>
+            <option value="Model X">Model X</option>
+            <option value="Cybertruck">Cybertruck</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cooling-note" id="cooling-note">
+        Cooling &amp; AC radiator cleaning for Model 3 and Model Y is $350 (BOGO $600). You can also <a href="payment.html">request a booking</a> for that service.
+      </div>
+
+      <div class="form-row two">
+        <div class="form-group">
+          <label class="form-label" for="year">Year <span class="optional">(optional)</span></label>
+          <input class="form-input" type="number" name="year" id="year" min="2008" max="2027" inputmode="numeric" placeholder="2022">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mileage">Mileage <span class="optional">(optional)</span></label>
+          <input class="form-input" type="number" name="mileage" id="mileage" min="0" max="999999" inputmode="numeric" placeholder="45000">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="problem">Describe the problem / warning messages</label>
+        <textarea class="form-input" name="problem" id="problem" required placeholder="What's going on? Any alerts or warning messages on the screen?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="photos">Photos <span class="optional">(optional)</span></label>
+        <div class="file-box">
+          <input type="file" id="photos" name="attachment" accept="image/*" multiple>
+          <p class="hint">Optional. You can also text photos to <a href="tel:3853251912">(385) 325-1912</a>.</p>
+          <ul class="file-list" id="file-list"></ul>
+          <p class="file-error" id="file-error"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="city">City <span class="optional">(optional)</span></label>
+          <select class="form-input" name="city" id="city">
+            <option value="">Select a city</option>
+            <optgroup label="Utah County">
+              <option>Alpine</option>
+              <option>American Fork</option>
+              <option>Cedar Fort</option>
+              <option>Cedar Hills</option>
+              <option>Eagle Mountain</option>
+              <option>Elk Ridge</option>
+              <option>Fairfield</option>
+              <option>Genola</option>
+              <option>Goshen</option>
+              <option>Highland</option>
+              <option>Lehi</option>
+              <option>Lindon</option>
+              <option>Mapleton</option>
+              <option>Orem</option>
+              <option>Payson</option>
+              <option>Pleasant Grove</option>
+              <option>Provo</option>
+              <option>Salem</option>
+              <option>Santaquin</option>
+              <option>Saratoga Springs</option>
+              <option>Spanish Fork</option>
+              <option>Springville</option>
+              <option>Vineyard</option>
+              <option>Woodland Hills</option>
+            </optgroup>
+            <optgroup label="Salt Lake County">
+              <option>Bluffdale</option>
+              <option>Cottonwood Heights</option>
+              <option>Draper</option>
+              <option>Herriman</option>
+              <option>Holladay</option>
+              <option>Kearns</option>
+              <option>Magna</option>
+              <option>Midvale</option>
+              <option>Millcreek</option>
+              <option>Murray</option>
+              <option>Riverton</option>
+              <option>Salt Lake City</option>
+              <option>Sandy</option>
+              <option>South Jordan</option>
+              <option>South Salt Lake</option>
+              <option>Taylorsville</option>
+              <option>West Jordan</option>
+              <option>West Valley City</option>
+            </optgroup>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group" id="city-other-group" hidden>
+          <label class="form-label" for="city_other">City name</label>
+          <input class="form-input" type="text" name="city_other" id="city_other" placeholder="City or town">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="address">Address or location details <span class="optional">(optional)</span></label>
+        <input class="form-input" type="text" name="address" id="address" placeholder="Street address, workplace, or other location">
+      </div>
+
+      <div class="form-row two">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-input" type="text" name="name" id="name" required autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone</label>
+          <input class="form-input" type="tel" name="phone" id="phone" required autocomplete="tel" placeholder="(385) 325-1912">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email <span class="optional">(optional)</span></label>
+        <input class="form-input" type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <span class="form-label" id="contact-label">Preferred contact</span>
+        <div class="choice-row" role="radiogroup" aria-labelledby="contact-label">
+          <label class="choice"><input type="radio" name="preferred_contact" value="Text" checked> Text</label>
+          <label class="choice"><input type="radio" name="preferred_contact" value="Call"> Call</label>
+          <label class="choice"><input type="radio" name="preferred_contact" value="Email"> Email</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label" id="times-label">Preferred days / times <span class="optional">(optional)</span></span>
+        <div class="choice-row" role="group" aria-labelledby="times-label">
+          <label class="choice"><input type="checkbox" name="preferred_times" value="Weekdays"> Weekdays</label>
+          <label class="choice"><input type="checkbox" name="preferred_times" value="Evenings"> Evenings</label>
+          <label class="choice"><input type="checkbox" name="preferred_times" value="Weekends"> Weekends</label>
+          <label class="choice"><input type="checkbox" name="preferred_times" value="Flexible"> Flexible</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="time_notes">More detail on timing <span class="optional">(optional)</span></label>
+        <input class="form-input" type="text" name="time_notes" id="time_notes" placeholder="For example, after 5pm or Saturday morning">
+      </div>
+
+      <p class="form-error" id="form-error"></p>
+      <button type="submit" class="submit-btn" id="submit-btn">Send Quote Request</button>
+    </form>
+
+    <div class="success-message" id="success-message">
+      <div class="success-title">Quote request received</div>
+      <p class="success-text">We'll text you soon.<br><br>Questions? Call or text <a href="tel:3853251912">(385) 325-1912</a>.</p>
+    </div>
+
+    <div class="contact-info">
+      <div>Questions? Call or text us:</div>
+      <a class="contact-phone" href="tel:3853251912">(385) 325-1912</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('quote-form');
+    const serviceSelect = document.getElementById('service');
+    const subjectInput = document.getElementById('email-subject');
+    const coolingNote = document.getElementById('cooling-note');
+    const citySelect = document.getElementById('city');
+    const cityOtherGroup = document.getElementById('city-other-group');
+    const photosInput = document.getElementById('photos');
+    const fileList = document.getElementById('file-list');
+    const fileError = document.getElementById('file-error');
+    const formError = document.getElementById('form-error');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMessage = document.getElementById('success-message');
+
+    const MAX_FILES = 10;
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+    const serviceAliases = {
+      'cooling': 'Cooling & AC',
+      'cooling-ac': 'Cooling & AC',
+      'ac': 'Cooling & AC',
+      '12v': '12V Battery',
+      '12v-battery': '12V Battery',
+      'battery': '12V Battery',
+      'brakes': 'Brakes & Brake Fluid',
+      'brakes-brake-fluid': 'Brakes & Brake Fluid',
+      'suspension': 'Suspension & Control Arms',
+      'control-arms': 'Suspension & Control Arms',
+      'door-handles': 'Door Handles & Window Regulators',
+      'window-regulators': 'Door Handles & Window Regulators',
+      'maintenance': 'Maintenance',
+      'diagnostics': 'Diagnostics & Error Codes',
+      'error-codes': 'Diagnostics & Error Codes',
+      'other': 'Other repair',
+      'anything-else': 'Other repair'
+    };
+
+    function updateSubject() {
+      const value = serviceSelect.value;
+      subjectInput.value = value ? ('New quote request: ' + value) : 'New quote request';
+      coolingNote.style.display = value === 'Cooling & AC' ? 'block' : 'none';
+    }
+
+    function preselectFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('service') || '').trim();
+      if (!raw) return;
+      const decoded = raw.replace(/\+/g, ' ');
+      const byAlias = serviceAliases[decoded.toLowerCase()];
+      const options = [...serviceSelect.options];
+      const match = options.find(o => o.value === decoded || o.value === byAlias || (o.dataset.slug && o.dataset.slug === decoded.toLowerCase()));
+      if (match) {
+        serviceSelect.value = match.value;
+        updateSubject();
+      }
+    }
+
+    serviceSelect.addEventListener('change', updateSubject);
+    preselectFromQuery();
+    updateSubject();
+
+    citySelect.addEventListener('change', () => {
+      const isOther = citySelect.value === 'Other';
+      cityOtherGroup.hidden = !isOther;
+      if (!isOther) document.getElementById('city_other').value = '';
+    });
+
+    function validatePhotos() {
+      fileError.style.display = 'none';
+      fileList.innerHTML = '';
+      const files = [...(photosInput.files || [])];
+      if (!files.length) return true;
+      if (files.length > MAX_FILES) {
+        fileError.textContent = 'Please choose up to 10 photos, or text extras to (385) 325-1912.';
+        fileError.style.display = 'block';
+        return false;
+      }
+      const tooBig = files.filter(f => f.size > MAX_FILE_BYTES);
+      files.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f.name + ' (' + Math.max(1, Math.round(f.size / 1024)) + ' KB)';
+        fileList.appendChild(li);
+      });
+      if (tooBig.length) {
+        fileError.textContent = 'Each photo needs to be under 10 MB. You can also text photos to (385) 325-1912.';
+        fileError.style.display = 'block';
+        return false;
+      }
+      return true;
+    }
+    photosInput.addEventListener('change', validatePhotos);
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.style.display = 'block';
+    }
+
+    function payloadWithoutFiles(formData) {
+      const next = new FormData();
+      for (const [key, value] of formData.entries()) {
+        if (value instanceof File) continue;
+        next.append(key, value);
+      }
+      return next;
+    }
+
+    async function postForm(formData) {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+      return response;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      formError.style.display = 'none';
+      if (!validatePhotos()) {
+        showError(fileError.textContent);
+        return;
+      }
+      updateSubject();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      const formData = new FormData(form);
+      // If "Other" city is blank, don't send an empty city_other
+      if (citySelect.value !== 'Other') formData.delete('city_other');
+
+      const hasFiles = [...(photosInput.files || [])].length > 0;
+      try {
+        let response = await postForm(formData);
+        if (!response.ok && hasFiles) {
+          // File uploads need a paid Formspree plan. Retry the text fields
+          // and ask the visitor to text photos instead.
+          response = await postForm(payloadWithoutFiles(formData));
+          if (response.ok) {
+            successMessage.querySelector('.success-text').innerHTML =
+              "We'll text you soon. Please text your photos to <a href=\"tel:3853251912\">(385) 325-1912</a> so we have them with your request.";
+          }
+        }
+        if (response.ok) {
+          form.style.display = 'none';
+          successMessage.style.display = 'block';
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (err) {
+        showError('Something went wrong. Please try again, or call or text (385) 325-1912.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Quote Request';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -9,7 +9,6 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="https://js.stripe.com/v3/"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -241,23 +240,19 @@
       outline: none;
       border-color: #E82127;
     }
-    #card-element {
-      padding: 14px 16px;
-      border: 2px solid #e0e0e0;
-      border-radius: 8px;
-      background: #fff;
-      font-size: 11pt;
-      margin-bottom: 10px;
-    }
-    #card-element:focus-within {
-      border-color: #E82127;
-    }
-    #card-errors {
+    .form-errors {
       color: #E82127;
       font-size: 8pt;
       font-weight: 600;
       margin-top: 5px;
       display: none;
+    }
+    .no-payment-note {
+      text-align: center;
+      font-size: 9pt;
+      font-weight: 600;
+      color: #333;
+      margin-top: 10px;
     }
     .pay-button {
       width: 100%;
@@ -464,7 +459,6 @@
         <!-- Hidden fields for Formspree -->
         <input type="hidden" name="package" id="formspree-package" value="Standard Clean">
         <input type="hidden" name="amount" id="formspree-amount" value="$350.00">
-        <input type="hidden" name="stripe_payment_method" id="stripe-payment-method" value="">
         <input type="hidden" name="request_type" id="formspree-request-type" value="Booking request">
         
         <div class="order-summary">
@@ -531,18 +525,15 @@
           <input type="text" class="form-input" name="address" id="address" required placeholder="123 Main St, Salt Lake City, UT">
         </div>
         
-        <div class="form-group">
-          <label class="form-label" for="card-element">Card Information</label>
-          <div id="card-element"></div>
-          <div id="card-errors"></div>
-        </div>
-        
+        <div class="form-errors" id="form-errors" role="alert" aria-live="polite"></div>
+
         <button type="submit" class="pay-button" id="pay-button">Request Booking</button>
+        <p class="no-payment-note">No payment now. You pay when the job's done.</p>
       </form>
       
       <div class="secure-badge">
         <span class="secure-icon">🔒</span>
-        <span class="secure-text">This is a booking request. Nothing is charged online; we'll text you to confirm your appointment.</span>
+        <span class="secure-text">This is a booking request. We'll text you to confirm your appointment.</span>
       </div>
     </div>
 
@@ -563,44 +554,6 @@
   </div>
 
   <script>
-    // ============================================
-    // REPLACE WITH YOUR STRIPE PUBLISHABLE KEY
-    // Get it from: https://dashboard.stripe.com/apikeys
-    // ============================================
-    const stripe = Stripe('pk_live_51TlbEoB9oA41iZADIsLlz66dsRS2vl5bwtaVQgODPkxcVWKZndT5PGUY40UtOHWnlJl3si76YL03Q0SWSw1NpmLx00iTVUb4Jb');
-    const elements = stripe.elements();
-    
-    // Create card element
-    const cardElement = elements.create('card', {
-      style: {
-        base: {
-          fontSize: '16px',
-          color: '#32325d',
-          fontFamily: '"Arial Black", "Helvetica Neue", Arial, sans-serif',
-          '::placeholder': {
-            color: '#aab7c4'
-          }
-        },
-        invalid: {
-          color: '#E82127',
-          iconColor: '#E82127'
-        }
-      }
-    });
-    
-    cardElement.mount('#card-element');
-    
-    // Handle card validation errors
-    cardElement.on('change', function(event) {
-      const errorDiv = document.getElementById('card-errors');
-      if (event.error) {
-        errorDiv.textContent = event.error.message;
-        errorDiv.style.display = 'block';
-      } else {
-        errorDiv.style.display = 'none';
-      }
-    });
-    
     // Package selection
     const packageCards = document.querySelectorAll('.package-card[data-price]');
     const totalAmountEl = document.getElementById('total-amount');
@@ -660,7 +613,7 @@
     
     // Handle form submission
     const form = document.getElementById('payment-form');
-    const errorMessage = document.getElementById('card-errors');
+    const errorMessage = document.getElementById('form-errors');
     const paymentFormSection = document.getElementById('payment-form-section');
     const successMessage = document.getElementById('success-message');
     
@@ -673,29 +626,6 @@
       errorMessage.style.display = 'none';
       
       try {
-        // Create payment method with Stripe
-        const {paymentMethod, error} = await stripe.createPaymentMethod({
-          type: 'card',
-          card: cardElement,
-          billing_details: {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            phone: document.getElementById('phone').value,
-            address: {
-              line1: document.getElementById('address').value
-            }
-          }
-        });
-        
-        if (error) {
-          throw error;
-        }
-        
-        // Payment method created successfully - store the ID
-        document.getElementById('stripe-payment-method').value = paymentMethod.id;
-        
-        console.log('Payment method created:', paymentMethod.id);
-        
         // Submit form to Formspree
         const formData = new FormData(form);
         

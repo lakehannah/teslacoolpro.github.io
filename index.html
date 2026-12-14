@@ -694,6 +694,42 @@
       color: #000;
     }
     
+    /* Battery Warranty Announcement */
+    .warranty-banner {
+      background: #fff5f5;
+      border-top: 4px solid #E82127;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 28px 0;
+    }
+    .warranty-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .warranty-banner h2 {
+      font-size: 24px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .warranty-banner p {
+      color: #555;
+      font-size: 17px;
+    }
+    .warranty-banner .service-cta {
+      flex-shrink: 0;
+      min-width: 170px;
+    }
+    @media (max-width: 768px) {
+      .warranty-banner-inner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 16px;
+      }
+    }
+
     @media (max-width: 1100px) {
       .service-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -738,6 +774,17 @@
       <h1>Full-Service Mobile Tesla Repair &amp; Maintenance Across Utah County &amp; Salt Lake County</h1>
       <p>All Tesla models — Model 3, Y, S, X and Cybertruck. Cooling &amp; AC radiator cleaning for Model 3 &amp; Y from $350. We come to you.</p>
       <a href="payment.html" class="hero-btn">Request a Booking</a>
+    </div>
+  </section>
+
+  <!-- Battery Warranty Announcement -->
+  <section class="warranty-banner" id="battery-warranty">
+    <div class="container warranty-banner-inner">
+      <div>
+        <h2>Battery warranties now available.</h2>
+        <p>Lifetime high-voltage battery coverage through Battery4Life. No car purchase needed. Ask us for a quote.</p>
+      </div>
+      <a href="quote.html" class="service-cta primary">Get a Quote</a>
     </div>
   </section>
 

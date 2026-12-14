@@ -163,8 +163,9 @@
       gap: 8px;
       border: 2px solid #e0e0e0;
       border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 15px;
+      padding: 10px 16px;
+      min-height: 48px;
+      font-size: 16px;
       cursor: pointer;
       background: #fff;
     }
@@ -174,6 +175,15 @@
     }
     .choice input {
       accent-color: #E82127;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .choice input:focus-visible {
+      outline: 3px solid #333;
+      outline-offset: 2px;
     }
     .bot-trap {
       position: absolute;
@@ -251,7 +261,7 @@
   </style>
 </head>
 <body>
-  <div class="page">
+  <main class="page">
     <div class="header">
       <a class="brand-name" href="/">Tesla Cool Pro</a>
       <div class="header-tagline">Full-Service Mobile Tesla Repair &amp; Maintenance</div>
@@ -441,7 +451,7 @@
       <div>Questions? Call or text us:</div>
       <a class="contact-phone" href="tel:3853251912">(385) 325-1912</a>
     </div>
-  </div>
+  </main>
 
   <script>
     const form = document.getElementById('quote-form');

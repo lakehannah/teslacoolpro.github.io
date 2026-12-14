@@ -138,7 +138,7 @@
       margin-bottom: 12px;
     }
     .package-desc {
-      font-size: 6.5pt;
+      font-size: 14px;
       color: #666;
       font-weight: 600;
       line-height: 1.4;
@@ -146,8 +146,6 @@
       padding: 8px;
       background: #f8f9fa;
       border-radius: 6px;
-      max-height: 140px;
-      overflow-y: auto;
     }
     .package-desc ul {
       list-style: none;
@@ -242,14 +240,14 @@
     }
     .form-errors {
       color: #E82127;
-      font-size: 8pt;
+      font-size: 14px;
       font-weight: 600;
       margin-top: 5px;
       display: none;
     }
     .no-payment-note {
       text-align: center;
-      font-size: 9pt;
+      font-size: 14px;
       font-weight: 600;
       color: #333;
       margin-top: 10px;
@@ -293,7 +291,7 @@
       font-size: 16pt;
     }
     .secure-text {
-      font-size: 8pt;
+      font-size: 14px;
       font-weight: 600;
       color: #666;
       text-align: center;
@@ -305,7 +303,7 @@
       border-top: 1px solid #eee;
     }
     .contact-text {
-      font-size: 9pt;
+      font-size: 14px;
       color: #666;
       margin-bottom: 8px;
     }
@@ -345,7 +343,7 @@
     .order-row {
       display: flex;
       justify-content: space-between;
-      font-size: 9pt;
+      font-size: 14px;
       font-weight: 600;
       margin-bottom: 8px;
       color: #333;
@@ -357,6 +355,18 @@
       font-size: 11pt;
       color: #E82127;
     }
+    .talk-line {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-top: 16px;
+    }
+    .talk-line a {
+      color: #E82127;
+      text-decoration: none;
+      font-weight: 800;
+    }
     @media (max-width: 600px) {
       .brand-name {
         font-size: 20pt;
@@ -365,27 +375,25 @@
         grid-template-columns: 1fr;
       }
       .package-desc {
-        max-height: none;
-        overflow-y: visible;
-        font-size: 9pt;
+        font-size: 14px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="payment-container">
+  <main class="payment-container">
     <div class="header">
       <div class="brand-name">Tesla Cool Pro</div>
       <div class="header-tagline">Full-Service Mobile Tesla Repair &amp; Maintenance</div>
     </div>
 
     <div class="summer-banner">
-      Full-service mobile Tesla repair &amp; maintenance across Utah County &amp; Salt Lake County. All models. Call or text "COOL" to 385.325.1912
+      Full-service mobile Tesla repair &amp; maintenance across Utah County &amp; Salt Lake County. All models. Call or text "COOL" to (385) 325-1912
     </div>
 
     <div class="packages-section">
-      <div class="section-title">Choose Your Service</div>
-      <p style="text-align: center; font-size: 9pt; color: #E82127; font-weight: 700; margin-bottom: 15px;">Cooling &amp; AC Standard Clean $350</p>
+      <h1 class="section-title">Choose Your Service</h1>
+      <p style="text-align: center; font-size: 14px; color: #E82127; font-weight: 700; margin-bottom: 15px;">Cooling &amp; AC Standard Clean $350</p>
       
       <div class="package-grid">
         <div class="package-card selected" data-package="standard" data-price="350">
@@ -531,6 +539,8 @@
         <p class="no-payment-note">No payment now. You pay when the job's done.</p>
       </form>
       
+      <p class="talk-line">Prefer to talk? Call <a href="tel:3853251912">(385) 325-1912</a></p>
+
       <div class="secure-badge">
         <span class="secure-icon">🔒</span>
         <span class="secure-text">This is a booking request. We'll text you to confirm your appointment.</span>
@@ -551,7 +561,7 @@
       <div class="contact-text">Questions? Call or text us:</div>
       <a href="tel:3853251912" class="contact-phone">(385) 325-1912</a>
     </div>
-  </div>
+  </main>
 
   <script>
     // Package selection
